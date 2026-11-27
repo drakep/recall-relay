@@ -8,10 +8,10 @@
       "nhtsa": "http://localhost:8093"
     },
     "production": {
-      "hub": "https://recall-relay.pages.dev",
-      "cpsc": "https://recall-relay-cpsc.pages.dev",
-      "openfda": "https://recall-relay-fda.pages.dev",
-      "nhtsa": "https://recall-relay-nhtsa.pages.dev"
+      "hub": "https://recallrelay.pages.dev",
+      "cpsc": "https://recallrelay-cpsc.pages.dev",
+      "openfda": "https://recallrelay-fda.pages.dev",
+      "nhtsa": "https://recallrelay-nhtsa.pages.dev"
     }
   }
 }
