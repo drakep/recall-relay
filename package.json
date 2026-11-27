@@ -1,0 +1,16 @@
+{
+  "name": "recall-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Household recall checks across CPSC, FDA and NHTSA, built as linked open agentic websites.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs --profile local",
+    "build:prod": "node scripts/build.mjs --profile production",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs --profile local && node --test \"tests/*.test.mjs\"",
+    "check": "node scripts/check.mjs"
+  }
+}

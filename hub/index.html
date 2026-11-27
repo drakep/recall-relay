@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall Relay</title>
+  <meta name="description" content="Check everything in your home against U.S. CPSC, FDA and NHTSA recall notices. Linked open agentic sites, cited sources, no account.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>:root{--brand:#0b5d4b;--brand-deep:#08463a;--brand-tint:#e8f4f0;}</style>
+  <script type="module" src="app.mjs"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the check</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Recall Relay</a>
+      <nav aria-label="Site"><a href="#check">Check</a><a href="#assistant">Assistant</a><a href="#network">Network</a><a href="#how">How it works</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero hub-hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Open agentic web &middot; three agencies, one list</p>
+          <h1>Is anything in your home recalled?</h1>
+          <p class="lede">List what you own. Recall Relay asks three independent recall sites, built on CPSC, FDA and NHTSA public data, and gives you every match with a link to the official notice.</p>
+          <ul class="hero-points">
+            <li><strong>No account, no key needed</strong> for the full check.</li>
+            <li><strong>You approve each site</strong> before it is contacted.</li>
+            <li><strong>Every recall is cited</strong> with the agency's own link.</li>
+          </ul>
+        </div>
+        <ol class="hero-diagram" aria-label="How the sites link">
+          <li class="node hub-node">Recall Relay <small>your list stays here</small></li>
+          <li class="node src-cpsc-node">CPSC Recall Desk <small>products &middot; baby gear &middot; furniture</small></li>
+          <li class="node src-openfda-node">FDA Recall Desk <small>food &middot; drugs &middot; devices</small></li>
+          <li class="node src-nhtsa-node">Vehicle Recall Desk <small>cars &middot; trucks &middot; RVs</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="check" class="wrap panel" aria-labelledby="check-h">
+      <div class="check-grid">
+        <form id="check-form" class="inventory" aria-labelledby="check-h">
+          <h2 id="check-h">Your household</h2>
+          <label for="inventory">One item per line: brand and product, or year, make and model for vehicles.</label>
+          <textarea id="inventory" name="inventory" rows="9" spellcheck="false" placeholder="Graco high chair&#10;Jif peanut butter&#10;2019 Toyota RAV4"></textarea>
+          <div class="inv-tools">
+            <span id="inv-count" class="muted">0 items</span>
+            <button type="button" id="sample-btn" class="btn-ghost">Use a sample home</button>
+            <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+          </div>
+          <div class="receipt">
+            <label for="receipt" class="receipt-label">Add from a receipt photo <span class="pill">needs AI key</span></label>
+            <input type="file" id="receipt" accept="image/*" capture="environment" disabled>
+            <p id="receipt-note" class="muted small"></p>
+            <p id="receipt-status" class="small" role="status" aria-live="polite"></p>
+          </div>
+          <button type="submit" id="check-btn" class="primary big">Check my household</button>
+          <p class="muted small">Runs in your browser with no AI: it discovers each recall site's published agent network, then runs that site's shared search on its own origin.</p>
+        </form>
+        <div class="routing-box">
+          <h3>Where each item goes</h3>
+          <ul id="routing" class="routing" aria-live="polite"></ul>
+          <h3>Recall sites</h3>
+          <ul id="peers" class="peers"></ul>
+        </div>
+      </div>
+      <div class="results-wrap" aria-labelledby="results-h">
+        <div class="results-bar">
+          <h2 id="results-h">Results</h2>
+          <div id="report-actions" hidden><button type="button" id="download-btn" class="btn-ghost">Download report (.md)</button></div>
+        </div>
+        <p id="results-summary" class="muted" role="status" aria-live="polite">Results appear here, item by item. "No match found" never means safe: it means no published recall matched those words.</p>
+        <ol id="results-list" class="results-list"></ol>
+        <details class="trace-box"><summary>Activity log (origins contacted, consent, calls)</summary><ol id="trace" class="trace"></ol></details>
+      </div>
+    </section>
+
+    <section id="assistant" class="wrap assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Recall Relay</h2>
+      <p>With your own AI key, the assistant reads your list, sorts it with its triage agent, and asks the three recall sites' own agents. Their networks run here in your browser, on your model, after you approve each one.</p>
+      <p class="assistant-note">Your messages and your list go to the AI provider you choose in the settings below. Your key stays in this browser and is sent only to that provider, never to Recall Relay or the recall sites.</p>
+      <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. The check above still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="network" class="wrap panel" aria-labelledby="network-h">
+      <h2 id="network-h">The agent network</h2>
+      <p>Recall Relay publishes its own network, and every recall site publishes one too. Any conforming agent site can call them.</p>
+      <dl class="facts">
+        <dt>Hub network</dt><dd><code>recall_relay</code> &middot; <a href="agent-manifest.json">agent-manifest.json</a> &middot; <a href="recall_relay.network.json">recall_relay.network.json</a> &middot; <a href="recall_relay.hocon">HOCON source</a> &middot; <a href="links.json">links.json</a></dd>
+        <dt>Agents</dt><dd><code>recall_relay_assistant</code> (front) and <code>household_triage</code>, plus the three source networks as linked peers</dd>
+        <dt>Page tools</dt><dd><code>website_get_inventory</code>, <code>website_classify_items</code> (read), <code>website_add_items</code> (write, undo on the page)</dd>
+        <dt>Peer policy</dt><dd>Closed: only the three recall sites, each after a consent card.</dd>
+      </dl>
+    </section>
+
+    <section id="how" class="wrap panel how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>Three agencies, three sites</h3><p>Each public recall API is wrapped as its own agentic site by <code>agentic-api-site</code>, a reusable package: a search page, a published Neuro SAN network, and a bridge that shares read-only searches with any other site.</p></li>
+        <li><h3>Discover, don't hard-code</h3><p>The hub finds each site from its network URL: it reads the site's <code>agent-manifest.json</code>, picks the network with the exact name, and validates the definition before anything runs.</p></li>
+        <li><h3>Your browser is the agent</h3><p>With a key, the source sites' agents run here on your model. Without one, the hub calls their shared searches directly. Either way the searches run on each site's own origin.</p></li>
+        <li><h3>Cited, never "safe"</h3><p>Every match links to the agency's notice and the exact API query. When nothing matches, Recall Relay says so plainly, and never calls a product safe.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">
+    <p>Recall Relay uses public data from the U.S. CPSC, FDA (openFDA) and NHTSA and is not affiliated with or endorsed by them. openFDA data is not validated for medical decisions. Always confirm a recall on the linked official page.</p>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Map the runtime's --ns-* variables onto the site's brand. */
+#agent-app {
+  --ns-font: var(--font);
+  --ns-bg: #ffffff; --ns-fg: var(--ink); --ns-primary: var(--brand-deep); --ns-accent: var(--brand-deep);
+  --ns-border: var(--line); --ns-panelbg: #ffffff; --ns-msgbg: #f3f4f7; --ns-muted: var(--muted);
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(640px, 80vh); }
+#agent-app [data-ns-slot="chat"] > * { border-radius: 12px; }

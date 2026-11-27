@@ -1,0 +1,17 @@
+{
+  "comment": "Public base URL of each site, per profile. Each folder in dist/<profile>/ is deployed as its own static site (own origin). Edit 'production' before deploying.",
+  "profiles": {
+    "local": {
+      "hub": "http://127.0.0.1:8090",
+      "cpsc": "http://localhost:8091",
+      "openfda": "http://localhost:8092",
+      "nhtsa": "http://localhost:8093"
+    },
+    "production": {
+      "hub": "https://recall-relay.pages.dev",
+      "cpsc": "https://recall-relay-cpsc.pages.dev",
+      "openfda": "https://recall-relay-fda.pages.dev",
+      "nhtsa": "https://recall-relay-nhtsa.pages.dev"
+    }
+  }
+}
